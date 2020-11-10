@@ -1,4 +1,4 @@
-A través de los siguientes pasos ud podrá crear una solución .NETCore diseñada para cumplir una Arquitectura de software de N-capas sencilla y que contempla aspectos en diseño fundamentales para crear un aplicación de fácil mantenimiento y testeo.
+A través de los siguientes pasos ud podrá crear una solución .NETCore diseñada para cumplir una Arquitectura de software llamada "[Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)" sencilla y que contempla aspectos en diseño fundamentales para crear un aplicación de fácil mantenimiento y testeo.
 
 En los pasos que se darán a continuación, se creará una solución de Visual Studio llamada "**SoundBeats**". Todos los proyectos relacionados a dicha solución, tendrán como prefijo "SounBeats", p.ej, "SoundBeats.Web".
 
@@ -40,5 +40,18 @@ Los siguientes pasos los debe ejecutar desde consola de Windows o bash de Linux/
 `dotnet sln add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj`
 
 6. Cree un proyecto web MVC con autenticación individual
+
 `dotnet new mvc -o src\SoundBeats.Web -au "Individual"`
+
 `dotnet sln add src\SoundBeats.Web\SoundBeats.Web.csproj`
+
+7. Establezca la referencia para el proyecto SoundBeats.Infrastructure
+
+`dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj reference src\SoundBeats.Core\SoundBeats.Core.csproj`
+
+8. Establezca las referencias para el proyecto SoundBeats.Web
+
+`dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Core\SoundBeats.Core.csproj`
+
+`dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj`
+
