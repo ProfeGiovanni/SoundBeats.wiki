@@ -10,6 +10,8 @@ Ud debe tener instalado .NETCore en su máquina, ya sea de sistema operativo Win
 https://dotnet.microsoft.com/download
 
 
+## Creación de la solución desde CLI (Command Line Interface)
+
 Los siguientes pasos los debe ejecutar desde consola de Windows o bash de Linux/OS.
 1. Destine una carpeta de su sistema para la creación del proyecto. 
 
