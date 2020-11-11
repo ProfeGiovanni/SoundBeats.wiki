@@ -6,7 +6,7 @@ En los pasos que se darán a continuación, se creará una solución de Visual S
 
 
 ## Requerimientos
-Ud debe tener instalado .NETCore en su máquina, ya sea de sistema operativo Windows, Linux o MacOs. Si no lo ha instalado, visite la siguiente página y siga las instrucciones:<br>
+Ud debe tener instalado **.NETCore** en su máquina, ya sea de sistema operativo Windows, Linux o MacOs. Si no lo ha instalado, visite la siguiente página y siga las instrucciones que allí le señalan:<br>
 https://dotnet.microsoft.com/download
 
 
@@ -23,37 +23,50 @@ Los siguientes pasos los debe ejecutar desde consola de Windows o bash de Linux/
 
 `cd SoundBeats`
 
-4. Cree la solución de Visual Studio; al ejecutar el siguiente comando, dotnet tomará como nombre de la solución, el nombre de la carpeta contenedora.
+4. Cree la solución de Visual Studio; al ejecutar el siguiente comando, _dotnet _tomará como nombre de la solución, el nombre de la carpeta contenedora.
 
 `dotnet new sln`
 
 `dotnet new globaljson --sdk-version 3.1` 
 
 5. Cree los proyectos de biblioteca de clase de acuerdo al modelo de arquitectura elegido.
-* Para la Lógica de Negocio (Business Layer)
+* Para la Lógica de Negocio (Business Layer o AppCore Layer)
 
 `dotnet new classlib -o src\SoundBeats.Core -f "netcoreapp3.1"`
 
 `dotnet sln add src\SoundBeats.Core\SoundBeats.Core.csproj`
 
-* Para acceso a datos
+* Para acceso a datos (Infrastructure)
 `dotnet new classlib -o src\SoundBeats.Infrastructure -f "netcoreapp3.1"`
 
 `dotnet sln add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj`
 
-6. Cree un proyecto web MVC con autenticación individual
+6. Cree un proyecto web MVC con autenticación individual.
 
 `dotnet new mvc -o src\SoundBeats.Web -au "Individual"`
 
 `dotnet sln add src\SoundBeats.Web\SoundBeats.Web.csproj`
 
-7. Establezca la referencia para el proyecto SoundBeats.Infrastructure
+7. Establezca la referencia para el proyecto _**SoundBeats.Infrastructure**_.
 
 `dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj reference src\SoundBeats.Core\SoundBeats.Core.csproj`
 
-8. Establezca las referencias para el proyecto SoundBeats.Web
+8. Establezca las referencias para el proyecto _**SoundBeats.Web**_
 
 `dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Core\SoundBeats.Core.csproj`
 
 `dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj`
 
+9. Agregue el proyecto a control de código fuente y el repositorio remoto; para este ejemplo se utilizará el actual repositorio git, reemplace la ubicación remota a la de su proyecto.
+
+`git init`
+
+`git remote add origin https://github.com/ProfeGiovanni/SoundBeats.git`
+
+10. El proyecto **_SoundBeats.Infrastructure_** requiere el paquete _MySqlData.EntityFrameworkCore_, se debe agregar con el siguiente comando:
+
+`dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package MySql.Data.EntityFrameworkCore`
+
+11. Finalmente en el proyecto _**_SoundBeats.Web**_ instala el paquete de Nuget _Microsoft.EntityFrameworkCore.Design_ con el comando:
+
+`dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Design`
