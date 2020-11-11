@@ -1,3 +1,0 @@
-## EntityFramework para MySQL
-
-## 
