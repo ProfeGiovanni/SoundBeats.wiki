@@ -1,6 +1,6 @@
 # Welcome to the SoundBeats wiki!
 
-## ¡Bienvenido/a a la documentación del proyecto de referencia SoundBeats!
+### ¡Bienvenido/a a la documentación del proyecto de referencia SoundBeats!
 
 Este proyecto es una propuesta de aprendizaje del lenguaje de programación C#, desarrollado por Microsoft, y su uso en aplicaciones web ASP .NETCore MVC.
 
