@@ -79,21 +79,6 @@ dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Cor
 dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj
 ```
 
-9. Agregue el proyecto a control de código fuente y el repositorio remoto; para este ejemplo se utilizará el actual repositorio git, reemplace la ubicación remota a la de su proyecto.
-
-```console 
-git init
-```
-
-```console
-git remote add origin https://github.com/ProfeGiovanni/SoundBeats.git
-```
-
-Utilice la plantilla que aparece en [este enlace](https://github.com/ProfeGiovanni/SoundBeats/wiki/Plantilla-para-.gitignore) para crear un archivo llamado .gitignore. Recomendación: windows no permite crear un archivo que inicie con el caracter ".", siga las recomendaciones dadas en el siguiente enlace:
-
- [Create a gitignore in Windows](http://blog.technicallyliving.com/2013/11/creating-a-gitignore-file-in-windows/)
-
-
 10. El proyecto **_SoundBeats.Infrastructure_** requiere el paquete _MySqlData.EntityFrameworkCore_, se debe agregar con el siguiente comando:
 
 ```console
