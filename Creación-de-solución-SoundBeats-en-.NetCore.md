@@ -86,25 +86,25 @@ dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj packag
 ```
 
 ```console
-dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.9
+dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.10
 ```
 
 ```console
-dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.9
+dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.10
 ```
 
 11. Finalmente en el proyecto _**SoundBeats.Web**_ instala el paquete de Nuget _Microsoft.EntityFrameworkCore_ con el comando:
 
 ```console
-dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore --version 3.1.9
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore --version 3.1.10
 ```
 
 ```console
-dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.9
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.10
 ```
 
 ```console
-dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.9
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.10
 ```
 
 y se instala el paquete de MySql.Data.EntityFrameworkCore
