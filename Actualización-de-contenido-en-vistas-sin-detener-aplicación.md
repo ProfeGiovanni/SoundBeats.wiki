@@ -6,8 +6,9 @@ ASP .NETCore no permite actualizar los cambios realizados sobre las vistas de fo
 Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation (versión 3.1.10)
 ```
 
-2. Modifique la línea que aparece como "services.AddControllersWithViews();"
-```cs
+2. Modifique la línea que aparece como "services.AddControllersWithViews();" en el método _**ConfigureServices**_ en la clase _**Starup.cs**_ del proyecto Web.
+
+```cs 
 services.AddControllersWithViews().AddRazorRuntimeCompilation(); ;
 ```
 
