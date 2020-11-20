@@ -56,7 +56,7 @@ dotnet sln add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj
 6. Cree un proyecto web MVC con autenticación individual.
 
 ```console
-dotnet new mvc -o src\SoundBeats.Web
+dotnet new mvc -o src\SoundBeats.Web -f "netcoreapp3.1" --auth Individual --razor-runtime-compilation
 ```
 
 ```console
