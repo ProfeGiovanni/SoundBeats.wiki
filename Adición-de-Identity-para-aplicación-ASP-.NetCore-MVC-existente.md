@@ -21,7 +21,7 @@ SoundBeats.Web.Data.IdentityContext
 
 4. Para mantener el uso de los DbContext separados de capa de presentación, cree una carpeta en el proyecto Infrastructure, llamado Identity y corte y pegue el archivo "IdentityContext.cs" a esa carpeta.
 
-5. A la clase IdentityContext, renombre el namespace a:
+5. A la clase _**IdentityContext**_, renombre el namespace a:
 ```cs
 SoundBeats.Infrastructure.Identity
 ```
@@ -34,7 +34,7 @@ dotnet add package Microsoft.AspNetCore.Identity --version 2.2.0
 dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 3.1.10
 ```
 
-7.Reemplace el método OnModelCreating() con el siguiente código:
+7.Reemplace el método **OnModelCreating()** de la clase _**IdentityContext**_ con el siguiente código:
 
 ```cs 
 protected override void OnModelCreating(ModelBuilder builder)
