@@ -1,6 +1,6 @@
 
 
-# UNDER CONSTRUCTION
+# SCAFFOLD DE IDENTITY DESDE VISUAL STUDIO
 
 Si su aplicación no implementa ASP Identity, realice las siguientes operaciones.
 
@@ -99,6 +99,8 @@ Y elimine las dependencias no necesarias con <kbd>CTRL</kbd> <kbd>R</kbd> + <kbd
   },
 ```
 
+# EJECUCIÓN DE MIGRATIONS
+
 10. Aplique Migrations al nuevo DbContext (Identity) desde consola y en la carpeta de SoundBeats.Web:
 
 ```console
@@ -111,3 +113,35 @@ dotnet ef migrations add CreateIdentitySchema --context IdentityContext -p ../So
 ```console
 dotnet ef database update -c IdentityContext -p ../SoundBeats.Infrastructure/SoundBeats.Infrastructure.csproj -s SoundBeats.Web.csproj --verbose
 ```
+
+# MODIFICACIÓN DE LAYOUT PARA AGREGAR OPCIONES DE LOGIN
+
+13. Abra el archivo "_Layout.cshtml" ubicado en la Carpeta /Shared del proyecto Web. Ubique la línea 
+
+`<div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">` 
+
+y en la siguiente línea agregue:
+
+```html
+<partial name="_LoginPartial" />
+```
+
+Deberá quedar algo similar a esto:
+
+```html
+<div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+	<partial name="_LoginPartial" />
+	<ul class="navbar-nav flex-grow-1">
+		<li class="nav-item">
+			<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="AboutMe">Sobre mí</a>
+		</li>
+	</ul>
+</div>
+```
+
