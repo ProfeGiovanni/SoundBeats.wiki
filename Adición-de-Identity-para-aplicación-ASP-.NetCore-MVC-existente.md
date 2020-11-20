@@ -16,6 +16,4 @@ Si su aplicación no implementa ASP Identity, realice las siguientes operaciones
 ```
 SoundBeats.Web.Data.IdentityContext
 ``` 
-
-Select the + button to create a new Data context class. Accept the default value or specify a class (for example, MyApplication.Data.ApplicationDbContext).
-Select Add.
+* Haga clic en el botón "agregar".
