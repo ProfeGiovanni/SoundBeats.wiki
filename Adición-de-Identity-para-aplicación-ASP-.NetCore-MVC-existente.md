@@ -74,5 +74,40 @@ protected override void OnModelCreating(ModelBuilder builder)
             });
         }
 ```
+Esto permitirá a Migrations crear las llaves primarias con los tamaños permitidos por MySQL.
 
+8. El proceso de Scaffold para Identity crea una clase llamada "IdentityHostingStartup", resuelva las dependencias rotas:
+```cs
+using SoundBeats.Infrastructure.Identity;
+```
+Reemplace el uso de "options.UseSqlServer" por "options.UseMySQL". Deberá quedar la línea de agregar el nuevo DbContext de Identity similar a lo siguiente:
 
+```cs
+ services.AddDbContext<IdentityContext>(options =>
+                    options.UseMySQL(
+                        context.Configuration.GetConnectionString("IdentityContextConnection")));
+```
+
+Y elimine las dependencias no necesarias con <kbd>CTRL</kbd> <kbd>R</kbd> + <kbd>CTRL</kbd> <kbd>G</kbd>.
+
+9. En el archivo "appsettings.json", se ha agregado una nueva cadena de conexión llamada "IdentityContextConnection"; reemplace el valor de dicha variable con la cadena de conexión de "SoundBeatsConnection". Deberá quedar algo similar a esto:
+
+```js
+"ConnectionStrings": {
+    "SoundBeatsConnection": "Server=localhost;Port=3306;Database=iotdashboard;Uid=root;Pwd=mysqlserver;",
+    "IdentityContextConnection": "Server=localhost;Port=3306;Database=iotdashboard;Uid=root;Pwd=mysqlserver;"
+  },
+```
+
+10. Aplique Migrations al nuevo DbContext (Identity) desde consola y en la carpeta de SoundBeats.Web:
+
+```console
+dotnet ef migrations add CreateIdentitySchema --context IdentityContext -p ../SoundBeats.Infrastructure/SoundBeats.Infrastructure.csproj -s SoundBeats.Web.csproj -o Identity/Migrations --verbose
+```
+
+11. Verifique que la solución compila correctamente y que no tenga ningún error con <kbd>CTRL</kbd> <kbd>SHIFT</kbd> <kbd>B</kbd>
+
+12. Actualice la base de datos con: 
+```console
+dotnet ef database update -c IdentityContext -p ../SoundBeats.Infrastructure/SoundBeats.Infrastructure.csproj -s SoundBeats.Web.csproj --verbose
+```
