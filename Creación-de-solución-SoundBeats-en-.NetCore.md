@@ -86,15 +86,11 @@ dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package MySql.Data.EntityFra
 10. El proyecto **_SoundBeats.Infrastructure_** requiere el paquete _MySqlData.EntityFrameworkCore_, se debe agregar con el siguiente comando:
 
 ```console
-dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package MySql.Data.EntityFrameworkCore
-```
-
-```console
+dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.AspNetCore.Identity --version 2.2.0
+dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 3.1.10
 dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.10
-```
-
-```console
 dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.10
+dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj package MySql.Data.EntityFrameworkCore
 ```
 
 11. Finalmente en el proyecto _**SoundBeats.Web**_ instala el paquete de Nuget _Microsoft.EntityFrameworkCore_ con el comando:
