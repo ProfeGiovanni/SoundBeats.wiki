@@ -72,11 +72,15 @@ dotnet add src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj refere
 8. Establezca las referencias para el proyecto _**SoundBeats.Web**_
 
 ```console
-dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Core\SoundBeats.Core.csproj
-```
-
-```console
-dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj reference src\SoundBeats.Infrastructure\SoundBeats.Infrastructure.csproj
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.AspNetCore.Identity.EntityFrameworkCore --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.AspNetCore.Identity.UI --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Sqlite --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Tools --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.10
+dotnet add src\SoundBeats.Web\SoundBeats.Web.csproj package MySql.Data.EntityFrameworkCore
 ```
 
 10. El proyecto **_SoundBeats.Infrastructure_** requiere el paquete _MySqlData.EntityFrameworkCore_, se debe agregar con el siguiente comando:
