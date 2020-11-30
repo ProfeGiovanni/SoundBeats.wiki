@@ -11,10 +11,10 @@ dotnet add src\SoundBeats.Core\SoundBeats.Core.csproj package MySql.Data.EntityF
 dotnet add src\SoundBeats.Core\SoundBeats.Core.csproj package Microsoft.EntityFrameworkCore.Design --version 3.1.10
 ``` 
 
-2. La siguiente sentencia establece la creación del DbContext en el proyecto destino, la creación de las entidades dentro de la solución y agrega la cadena de conexión en un método de la clase DbContext:
+2. La siguiente sentencia establece la creación del DbContext en el proyecto destino, la creación de las entidades dentro de la solución y agrega la cadena de conexión en un método de la clase DbContext; ejecútela desde la carpeta del proyecto _**Infrastructure**_:
 
 ```console
-dotnet ef dbcontext scaffold "database=iotdashboard;server=localhost;port=3306;user id=root;password=mysqlserver" MySql.Data.EntityFrameworkCore -o ../SoundBeats.Core/Domain -c SoundBeatsDbContext --context-dir ../SoundBeats.Infrastructure/Data --context-namespace SoundBeats.Infrastructure.Data  -s src/SoundBeats.Core/SoundBeats.Core.csproj -v
+dotnet ef dbcontext scaffold "database=iotdashboard;server=localhost;port=3306;user id=root;password=mysqlserver" MySql.Data.EntityFrameworkCore -o ../SoundBeats.Core/Domain -c SoundBeatsDbContext --context-dir ../SoundBeats.Infrastructure/Data --context-namespace SoundBeats.Infrastructure.Data  -s ../SoundBeats.Core/SoundBeats.Core.csproj -v
 ```
 Atributo | Descripción
 --- | ---
