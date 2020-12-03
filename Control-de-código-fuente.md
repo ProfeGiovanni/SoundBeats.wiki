@@ -8,16 +8,5 @@ Esta sección se aplica para que ud suba el código fuente de su solución de so
 ```console
 git clone https://github.com/NombreDeSuCuenta/nombreDeSuProyecto.git
 ```
-
-3. En esa misma carpeta, que será la raíz del proyecto, inicialize **git **con el sigiuente comando.
-
-```console 
-git init
-```
-
-4. Utilice la plantilla que aparece en [este enlace](https://github.com/ProfeGiovanni/SoundBeats/wiki/Plantilla-para-.gitignore) para reemplazar el contenido del archivo .gitignore. Recomendación: windows no permite crear un archivo que inicie con el caracter ".", siga las recomendaciones dadas en el siguiente enlace:
-
- [Create a gitignore in Windows](http://blog.technicallyliving.com/2013/11/creating-a-gitignore-file-in-windows/)
-
-5. Cuando ud ya tenga su código fuente creado, lea muy bien las indicaciones que le dan en esta dirección desde la sección "flujo de trabajo" para subir su código fuente:
+3. Cuando ud ya tenga su código fuente creado, lea muy bien las indicaciones que le dan en esta dirección desde la sección "flujo de trabajo" para subir su código fuente:
 https://rogerdudler.github.io/git-guide/index.es.html
